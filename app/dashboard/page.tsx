@@ -13,6 +13,7 @@ import { obtenerBaseDatos } from "@/lib/db/conexion"
 import { imagenesParticipacion, participaciones } from "@/lib/db/esquema"
 
 import { moverParticipacion } from "./acciones"
+import { BotonEliminar } from "./boton-eliminar"
 
 export const dynamic = "force-dynamic"
 
@@ -101,7 +102,10 @@ function TarjetaObra({
         </p>
       </div>
 
-      <div className="flex gap-2">{children}</div>
+      <div className="flex gap-2">
+        {children}
+        <BotonEliminar id={obra.id} titulo={obra.titulo} />
+      </div>
     </Card>
   )
 }

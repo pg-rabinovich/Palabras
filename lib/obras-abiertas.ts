@@ -180,7 +180,29 @@ export const obrasDeMuestra: ObraAbierta[] = [
     urlPublica: null,
     textoAlternativo: null,
   },
+  {
+    id: "muestra-9",
+    titulo: "Lo que el viento corrigió",
+    nombreAutor: "Voz anonima",
+    textoPlano:
+      "Escribimos de a muchas manos hasta que la frase encontró su propio tono.",
+    creadoEn: new Date("2026-06-24T12:00:00Z"),
+    urlPublica: null,
+    textoAlternativo: null,
+  },
 ]
+
+// La grilla publica muestra al menos 9 piezas (3 x 3): primero las reales y,
+// si faltan, se completa con muestras.
+export const PIEZAS_EN_GRILLA = 9
+
+function completarConMuestras(reales: ObraAbierta[]) {
+  if (reales.length >= PIEZAS_EN_GRILLA) return reales
+  return [
+    ...reales,
+    ...obrasDeMuestra.slice(0, PIEZAS_EN_GRILLA - reales.length),
+  ]
+}
 
 // Una muestra "es" real si su id calza con un uuid de la base.
 const RE_UUID =
@@ -216,10 +238,10 @@ export async function obtenerObrasAbiertas(): Promise<ObraAbierta[]> {
       .orderBy(desc(participaciones.creadoEn))
       .limit(36)
 
-    return filas.length > 0 ? filas : obrasDeMuestra
+    return completarConMuestras(filas)
   } catch {
     // Base no disponible (pausa de Supabase, corte, etc.): mostramos muestras.
-    return obrasDeMuestra
+    return completarConMuestras([])
   }
 }
 
@@ -277,7 +299,10 @@ export async function obtenerObraPublicadaPorId(
       })
       .from(imagenesParticipacion)
       .where(eq(imagenesParticipacion.participacionId, id))
-      .orderBy(asc(imagenesParticipacion.tipo), asc(imagenesParticipacion.orden))
+      .orderBy(
+        asc(imagenesParticipacion.tipo),
+        asc(imagenesParticipacion.orden)
+      )
 
     return { ...obra, imagenes }
   } catch {
@@ -326,7 +351,9 @@ function asignarSlugs(obras: ObraParaSlug[]): Map<string, string> {
 
 // Slugs para una lista ya cargada (ej. la grilla de obras-abiertas), sin
 // pegarle de nuevo a la base.
-export function calcularSlugsParaLista(obras: ObraParaSlug[]): Map<string, string> {
+export function calcularSlugsParaLista(
+  obras: ObraParaSlug[]
+): Map<string, string> {
   return asignarSlugs(obras)
 }
 

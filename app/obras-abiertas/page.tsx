@@ -82,7 +82,7 @@ export default async function ObrasAbiertasPage() {
           </div>
 
           {obras.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {obras.map((obra, index) => {
                 // Fondo fijo segun el patron (mujer, foto o negro).
                 const fondo = fondosCards[index % fondosCards.length]
