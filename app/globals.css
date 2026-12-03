@@ -27,6 +27,28 @@
     --color-editorial-wash: var(--editorial-wash);
     --color-editorial-line: var(--editorial-line);
     --color-editorial-glow: var(--editorial-glow);
+    --color-foreground-soft: var(--foreground-soft);
+    --color-border-strong: var(--border-strong);
+    --color-surface-raised: var(--surface-raised);
+    --color-lime: var(--lime);
+    --color-lime-foreground: var(--lime-foreground);
+    --color-lime-soft: var(--lime-soft);
+    --color-violet: var(--violet);
+    --color-violet-foreground: var(--violet-foreground);
+    --color-violet-text: var(--violet-text);
+    --color-violet-soft: var(--violet-soft);
+    --color-highlight: var(--highlight);
+    --color-warning: var(--warning);
+    --color-scrim: var(--scrim);
+    --shadow-flotante: var(--sombra-flotante);
+    --shadow-profunda: var(--sombra-profunda);
+    --color-marco: var(--marco);
+    --color-sobre-foto: var(--sobre-foto);
+    --color-sobre-foto-suave: var(--sobre-foto-suave);
+    --color-sobre-foto-acento: var(--sobre-foto-acento);
+    --color-sobre-foto-violeta: var(--sobre-foto-violeta);
+    --color-lime-text: var(--lime-text);
+    --color-destructive-foreground: var(--destructive-foreground);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -68,6 +90,8 @@
 }
 
 :root {
+    /* Paleta de marca: colores fijos que NO cambian entre modo claro/oscuro.
+       Violeta y lima son la identidad de Palabras en ambos temas. */
     --neo-black: #050505;
     --neo-black-soft: #0b0b0f;
     --neo-paper: #f2eee6;
@@ -81,6 +105,15 @@
     --neo-lime-deep: #9db300;
     --neo-violet-ink: #1a1028;
     --neo-violet-shadow: #241238;
+    /* Gris calido oscuro: texto secundario legible sobre el fondo claro (crudo). */
+    --neo-ink-soft: #3c3730;
+    /* Marcos de foto: oscuros en AMBOS temas (convencion de galeria). Todo
+       texto encima de una foto usa estos tokens, nunca foreground/lime-text. */
+    --marco: var(--neo-black);
+    --sobre-foto: var(--neo-paper);
+    --sobre-foto-suave: var(--neo-marble);
+    --sobre-foto-acento: var(--neo-lime);
+    --sobre-foto-violeta: var(--neo-violet-soft);
     --background: var(--neo-black);
     --foreground: var(--neo-paper);
     --card: var(--neo-black-soft);
@@ -95,7 +128,17 @@
     --muted-foreground: var(--neo-stone);
     --accent: var(--neo-paper-warm);
     --accent-foreground: var(--neo-black);
+    /* Texto secundario/descripciones: mas presente que muted-foreground,
+       mas suave que foreground. */
+    --foreground-soft: var(--neo-marble);
+    /* Lima usado COMO TEXTO (labels, nav activo): en claro se oscurece a
+       neo-lime-deep porque el lima puro sobre fondo crudo es casi ilegible
+       (~1.1:1 de contraste). El lima puro se sigue usando tal cual en fondos
+       (botones, glows) via --neo-lime directamente, no via este token. */
+    --lime-text: var(--neo-lime);
     --destructive: #ef4444;
+    /* Texto sobre banners de error/destructivos. */
+    --destructive-foreground: #fca5a5;
     --border: rgb(242 238 230 / 0.14);
     --input: rgb(242 238 230 / 0.1);
     --ring: var(--neo-violet);
@@ -118,23 +161,77 @@
     --sidebar-accent-foreground: var(--neo-paper);
     --sidebar-border: rgb(242 238 230 / 0.14);
     --sidebar-ring: var(--neo-violet);
+
+    /* ---- Tokens semanticos extra (oscuro) ---- */
+    --border-strong: rgb(242 238 230 / 0.22);
+    /* Superficie de barras y cabeceras de la hoja: un escalon sobre card. */
+    --surface-raised: #101015;
+    /* Lima y violeta como RELLENO (botones, estados activos). */
+    --lime: var(--neo-lime);
+    --lime-foreground: var(--neo-black);
+    --lime-soft: rgb(217 255 31 / 0.13);
+    --violet: var(--neo-violet);
+    --violet-foreground: var(--neo-paper);
+    --violet-text: #a98bff;
+    --violet-soft: rgb(109 40 255 / 0.22);
+    /* Marcador (resaltado) y seleccion de texto. */
+    --highlight: rgb(217 255 31 / 0.22);
+    --selection: rgb(109 40 255 / 0.5);
+    --warning: #ffb36b;
+    /* Velo detras de paneles y dialogos. */
+    --scrim: rgb(5 5 5 / 0.65);
+    --sombra-flotante: 0 24px 60px rgb(0 0 0 / 0.75);
+    /* Sombra de imagenes y paneles grandes. */
+    --sombra-profunda: 0 36px 120px -56px rgb(0 0 0 / 0.85);
+    /* Velo inferior sobre fotos: oscurece la base para que el texto encima
+     se lea aunque la foto sea clara en esa zona. */
+  .velo-inferior {
+    background-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--marco) 70%, transparent) 60%,
+      color-mix(in srgb, var(--marco) 92%, transparent) 100%
+    );
+  }
+
+  /* Brillo de vidrio sobre ilustraciones. */
+    --brillo-vidrio: rgb(255 255 255 / 0.04);
+    /* Tintas que el editor guarda dentro del texto: siguen al tema. */
+    --tinta-lima: var(--lime-text);
+    --tinta-violeta: var(--violet-text);
+    --tinta-piedra: var(--muted-foreground);
+    --tinta-rosa: #ff8fc7;
+    --tinta-coral: #ff8a6b;
+    --tinta-ambar: #ffc35a;
+    --tinta-menta: #6ee7b7;
+    --tinta-cielo: #7cc4ff;
+    /* Cursor del editor. */
+    --cursor-lima: var(--neo-lime);
+    --cursor-lima-brillo: rgb(217 255 31 / 0.6);
+    --cursor-clasico: var(--neo-paper);
 }
 
 .light {
     --background: var(--neo-paper);
     --foreground: var(--neo-black);
-    --card: #f7f2ea;
+    /* La hoja del editor y las cards: un crudo casi blanco sobre el fondo. */
+    --card: #faf7f1;
     --card-foreground: var(--neo-black);
-    --popover: #f7f2ea;
+    --popover: #fdfbf7;
     --popover-foreground: var(--neo-black);
     --primary: var(--neo-black);
     --primary-foreground: var(--neo-paper);
     --secondary: #ece3d5;
     --secondary-foreground: var(--neo-black);
     --muted: #eee6db;
-    --muted-foreground: var(--neo-stone-deep);
+    /* #6b665f: 4.9:1 sobre crudo (stone-deep daba 3.9:1, no alcanza). */
+    --muted-foreground: #6b665f;
     --accent: var(--neo-violet-ink);
     --accent-foreground: var(--neo-paper);
+    --foreground-soft: var(--neo-ink-soft);
+    /* Oliva #566300: 5.7:1 sobre crudo (lime-deep #9db300 daba 2:1). */
+    --lime-text: #566300;
+    --destructive-foreground: #b91c1c;
     --border: rgb(5 5 5 / 0.1);
     --input: rgb(5 5 5 / 0.08);
     --ring: var(--neo-violet);
@@ -151,6 +248,37 @@
     --sidebar-accent-foreground: var(--neo-black);
     --sidebar-border: rgb(5 5 5 / 0.1);
     --sidebar-ring: var(--neo-violet);
+
+    /* ---- Tokens semanticos extra (claro) ---- */
+    --border-strong: rgb(5 5 5 / 0.2);
+    --surface-raised: #ebe5da;
+    --lime: var(--neo-lime);
+    --lime-foreground: var(--neo-black);
+    --lime-soft: rgb(217 255 31 / 0.5);
+    --violet: var(--neo-violet);
+    --violet-foreground: var(--neo-paper);
+    --violet-text: var(--neo-violet);
+    --violet-soft: rgb(109 40 255 / 0.12);
+    --highlight: rgb(217 255 31 / 0.6);
+    --selection: rgb(109 40 255 / 0.2);
+    --warning: #9a4a08;
+    --scrim: rgb(40 34 28 / 0.35);
+    --sombra-flotante: 0 24px 60px rgb(60 50 35 / 0.22);
+    --sombra-profunda: 0 36px 110px -60px rgb(60 50 35 / 0.45);
+    --brillo-vidrio: rgb(255 255 255 / 0.35);
+    --tinta-lima: var(--lime-text);
+    --tinta-violeta: var(--violet-text);
+    --tinta-piedra: var(--muted-foreground);
+    /* Tintas en claro: todas >= 5.3:1 sobre la hoja (#faf7f1). */
+    --tinta-rosa: #b4236f;
+    --tinta-coral: #b3401e;
+    --tinta-ambar: #875600;
+    --tinta-menta: #17704f;
+    --tinta-cielo: #1f5fa8;
+    /* Sobre crudo el lima puro no se ve: el cursor lima se dibuja oliva con brillo lima. */
+    --cursor-lima: var(--lime-text);
+    --cursor-lima-brillo: rgb(217 255 31 / 0.9);
+    --cursor-clasico: var(--neo-black);
 }
 
 .dark {
@@ -168,7 +296,10 @@
     --muted-foreground: var(--neo-stone);
     --accent: var(--neo-paper-warm);
     --accent-foreground: var(--neo-black);
+    --foreground-soft: var(--neo-marble);
+    --lime-text: var(--neo-lime);
     --destructive: #ef4444;
+    --destructive-foreground: #fca5a5;
     --border: rgb(242 238 230 / 0.14);
     --input: rgb(242 238 230 / 0.1);
     --ring: var(--neo-violet);
@@ -190,6 +321,43 @@
     --sidebar-accent-foreground: var(--neo-paper);
     --sidebar-border: rgb(242 238 230 / 0.14);
     --sidebar-ring: var(--neo-violet);
+
+    /* ---- Tokens semanticos extra (oscuro) ---- */
+    --border-strong: rgb(242 238 230 / 0.22);
+    /* Superficie de barras y cabeceras de la hoja: un escalon sobre card. */
+    --surface-raised: #101015;
+    /* Lima y violeta como RELLENO (botones, estados activos). */
+    --lime: var(--neo-lime);
+    --lime-foreground: var(--neo-black);
+    --lime-soft: rgb(217 255 31 / 0.13);
+    --violet: var(--neo-violet);
+    --violet-foreground: var(--neo-paper);
+    --violet-text: #a98bff;
+    --violet-soft: rgb(109 40 255 / 0.22);
+    /* Marcador (resaltado) y seleccion de texto. */
+    --highlight: rgb(217 255 31 / 0.22);
+    --selection: rgb(109 40 255 / 0.5);
+    --warning: #ffb36b;
+    /* Velo detras de paneles y dialogos. */
+    --scrim: rgb(5 5 5 / 0.65);
+    --sombra-flotante: 0 24px 60px rgb(0 0 0 / 0.75);
+    /* Sombra de imagenes y paneles grandes. */
+    --sombra-profunda: 0 36px 120px -56px rgb(0 0 0 / 0.85);
+    /* Brillo de vidrio sobre ilustraciones. */
+    --brillo-vidrio: rgb(255 255 255 / 0.04);
+    /* Tintas que el editor guarda dentro del texto: siguen al tema. */
+    --tinta-lima: var(--lime-text);
+    --tinta-violeta: var(--violet-text);
+    --tinta-piedra: var(--muted-foreground);
+    --tinta-rosa: #ff8fc7;
+    --tinta-coral: #ff8a6b;
+    --tinta-ambar: #ffc35a;
+    --tinta-menta: #6ee7b7;
+    --tinta-cielo: #7cc4ff;
+    /* Cursor del editor. */
+    --cursor-lima: var(--neo-lime);
+    --cursor-lima-brillo: rgb(217 255 31 / 0.6);
+    --cursor-clasico: var(--neo-paper);
 }
 
 @layer base {
@@ -201,20 +369,26 @@
     @apply font-sans;
   }
 
+  /* Fondo del body: el wash base sigue a --background/--foreground (flipea
+     entre negro y crudo segun el tema); los glows violeta/lima son identidad
+     fija, se mezclan con color-mix() en vez de usar rgb(...) literal. */
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(circle at 18% 18%, rgb(109 40 255 / 0.18), transparent 0 26%),
-      radial-gradient(circle at 78% 0%, rgb(217 255 31 / 0.08), transparent 0 22%),
-      linear-gradient(180deg, #050505 0%, #0b0b0f 100%);
+      radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--neo-violet) 18%, transparent), transparent 0 26%),
+      radial-gradient(circle at 78% 0%, color-mix(in srgb, var(--neo-lime) 8%, transparent), transparent 0 22%),
+      linear-gradient(180deg, var(--background) 0%, color-mix(in srgb, var(--background) 92%, var(--foreground) 8%) 100%);
     min-height: 100vh;
     position: relative;
   }
 
+  /* Grano/textura: puntos color --foreground a baja opacidad, se invierten
+     solos (claros sobre negro en dark, oscuros sobre crudo en light) porque
+     --foreground ya flipea por tema. */
   body::before {
     background-image:
-      radial-gradient(rgb(242 238 230 / 0.08) 0.7px, transparent 0.7px),
-      radial-gradient(rgb(242 238 230 / 0.03) 0.7px, transparent 0.7px);
+      radial-gradient(color-mix(in srgb, var(--foreground) 8%, transparent) 0.7px, transparent 0.7px),
+      radial-gradient(color-mix(in srgb, var(--foreground) 3%, transparent) 0.7px, transparent 0.7px);
     background-position: 0 0, 11px 11px;
     background-size: 18px 18px, 23px 23px;
     content: "";
@@ -225,13 +399,14 @@
     z-index: -1;
   }
 
+  /* Blobs de ambiente violeta/lima: identidad fija en ambos temas. */
   body::after {
     background-image:
-      radial-gradient(circle at 14% 22%, rgb(109 40 255 / 0.14), transparent 0 18%),
-      radial-gradient(circle at 84% 34%, rgb(217 255 31 / 0.08), transparent 0 16%),
-      radial-gradient(circle at 18% 62%, rgb(217 255 31 / 0.06), transparent 0 14%),
-      radial-gradient(circle at 82% 78%, rgb(109 40 255 / 0.12), transparent 0 18%),
-      radial-gradient(circle at 38% 96%, rgb(109 40 255 / 0.08), transparent 0 14%);
+      radial-gradient(circle at 14% 22%, color-mix(in srgb, var(--neo-violet) 14%, transparent), transparent 0 18%),
+      radial-gradient(circle at 84% 34%, color-mix(in srgb, var(--neo-lime) 8%, transparent), transparent 0 16%),
+      radial-gradient(circle at 18% 62%, color-mix(in srgb, var(--neo-lime) 6%, transparent), transparent 0 14%),
+      radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--neo-violet) 12%, transparent), transparent 0 18%),
+      radial-gradient(circle at 38% 96%, color-mix(in srgb, var(--neo-violet) 8%, transparent), transparent 0 14%);
     content: "";
     inset: 0;
     pointer-events: none;
@@ -240,7 +415,7 @@
   }
 
   ::selection {
-    background: rgb(109 40 255 / 0.72);
+    background: color-mix(in srgb, var(--neo-violet) 72%, transparent);
     color: var(--neo-paper);
   }
 }
@@ -259,6 +434,61 @@
       linear-gradient(180deg, rgb(255 255 255 / 0.35), transparent),
       linear-gradient(135deg, rgb(0 0 0 / 0.03), transparent 60%),
       var(--neo-paper);
+  }
+
+  /* Velo sutil al pie de una imagen hero, funde hacia --background (se adapta
+     solo entre modo claro/oscuro). */
+  .hero-fade-bottom {
+    background-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--background) 12%, transparent) 55%,
+      color-mix(in srgb, var(--background) 28%, transparent) 100%
+    );
+  }
+
+  /* Card de acento siempre oscura ("atmosfera"): superficie de marca
+     deliberadamente constante en ambos temas, no una superficie de pagina. */
+  .mood-card {
+    background-image: linear-gradient(
+      135deg,
+      var(--neo-violet-shadow),
+      var(--neo-black-soft) 52%,
+      var(--neo-black)
+    );
+  }
+
+  /* Velos de las cards de obras-abiertas: marco de foto deliberadamente
+     oscuro en ambos temas (convencion de galeria), texto legible sobre foto
+     no depende de --background. */
+  .card-veil-rest {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--neo-black) 18%, transparent),
+      color-mix(in srgb, var(--neo-black) 86%, transparent)
+    );
+  }
+
+  /* Velo lateral sobre fotos (acceso): siempre oscuro, como un marco. */
+  .velo-lateral {
+    background-image: linear-gradient(
+      120deg,
+      transparent 40%,
+      color-mix(in srgb, var(--neo-black) 55%, transparent) 100%
+    );
+  }
+
+  /* Brillo de vidrio sobre ilustraciones: mas marcado en claro. */
+  .brillo-vidrio {
+    background-image: linear-gradient(135deg, transparent 0%, var(--brillo-vidrio) 100%);
+  }
+
+  .card-veil-hover {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--neo-black) 10%, transparent),
+      color-mix(in srgb, var(--neo-black) 86%, transparent)
+    );
   }
 
   .paper-grid {
@@ -283,57 +513,276 @@
     box-shadow: 0 36px 120px -56px rgb(0 0 0 / 0.85);
   }
 
-  .participacion-editor .ProseMirror {
-    min-height: 18rem;
+  /* ---- Editor de participacion ---- */
+  .editor-palabras .ProseMirror.texto-palabras {
+    min-height: 24rem;
   }
 
-  .participacion-editor .ProseMirror p.is-editor-empty:first-child::before {
-    color: rgb(167 161 154 / 0.62);
+  .editor-palabras .texto-palabras {
+    outline: none;
+    color: var(--foreground-soft);
+    font-family: var(--font-serif);
+    font-size: 23px;
+    line-height: 1.6;
+    caret-color: transparent;
+  }
+
+  .editor-palabras .texto-palabras > * + * {
+    margin-top: 1.1rem;
+  }
+
+  .editor-palabras .texto-palabras p.is-empty::before {
+    color: color-mix(in srgb, var(--muted-foreground) 75%, transparent);
     content: attr(data-placeholder);
     float: left;
     height: 0;
     pointer-events: none;
   }
 
-  .participacion-editor .ProseMirror h1 {
-    color: rgb(242 238 230);
-    font-family: var(--font-serif);
-    font-size: 2.8rem;
-    line-height: 0.95;
-    margin: 1.5rem 0 0.75rem;
+  .editor-palabras .texto-palabras p.is-empty:not(:first-child)::before,
+  .editor-palabras .texto-palabras:not(.ProseMirror-focused) p.is-empty:not(:only-child)::before {
+    content: none;
   }
 
-  .participacion-editor .ProseMirror h2 {
-    color: rgb(242 238 230);
-    font-family: var(--font-serif);
+  .editor-palabras .texto-palabras h2 {
+    color: var(--foreground);
     font-size: 2.1rem;
-    line-height: 1;
-    margin: 1.25rem 0 0.65rem;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-top: 2.4rem;
   }
 
-  .participacion-editor .ProseMirror p {
-    margin: 0.8rem 0;
+  .editor-palabras .texto-palabras h3 {
+    color: var(--foreground);
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-top: 1.8rem;
   }
 
-  .participacion-editor .ProseMirror blockquote {
-    border-left: 3px solid rgb(217 255 31 / 0.7);
-    color: rgb(217 212 206 / 0.8);
-    margin: 1.2rem 0;
-    padding-left: 1rem;
+  .editor-palabras .texto-palabras h2.is-empty::before,
+  .editor-palabras .texto-palabras h3.is-empty::before {
+    color: color-mix(in srgb, var(--muted-foreground) 65%, transparent);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
   }
 
-  .participacion-editor .ProseMirror ul,
-  .participacion-editor .ProseMirror ol {
-    margin: 1rem 0;
-    padding-left: 1.4rem;
+  .editor-palabras .texto-palabras strong {
+    color: var(--foreground);
+    font-weight: 600;
   }
 
-  .participacion-editor .ProseMirror img {
-    border: 1px solid rgb(242 238 230 / 0.12);
+  .editor-palabras .texto-palabras a {
+    color: var(--lime-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .editor-palabras .texto-palabras mark {
+    background: var(--highlight);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  .editor-palabras .texto-palabras blockquote {
+    border-left: 2px solid var(--lime-text);
+    color: var(--foreground);
+    font-size: 1.12em;
+    font-style: italic;
+    line-height: 1.45;
+    padding: 0.2rem 0 0.2rem 1.6rem;
+  }
+
+  .editor-palabras .texto-palabras ul,
+  .editor-palabras .texto-palabras ol {
+    padding-left: 1.5rem;
+  }
+
+  .editor-palabras .texto-palabras ul {
+    list-style: disc;
+  }
+
+  .editor-palabras .texto-palabras ol {
+    list-style: decimal;
+  }
+
+  .editor-palabras .texto-palabras li::marker {
+    color: var(--lime-text);
+  }
+
+  .editor-palabras .texto-palabras .verso {
+    border-left: 2px solid var(--border-strong);
+    color: var(--foreground);
+    line-height: 1.5;
+    padding-left: 1.6rem;
+    white-space: pre-wrap;
+  }
+
+  .editor-palabras .texto-palabras hr {
+    border: none;
+    height: 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .editor-palabras .texto-palabras hr::after {
+    color: var(--lime-text);
+    content: "✦";
+    font-size: 1rem;
+    left: 50%;
+    letter-spacing: 1.2em;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .editor-palabras .texto-palabras hr.ProseMirror-selectednode::after {
+    text-shadow: 0 0 12px var(--cursor-lima-brillo);
+  }
+
+  .editor-palabras .texto-palabras img {
+    border: 1px solid var(--border);
     border-radius: 1rem;
-    margin: 1.2rem 0;
+    display: block;
+    height: auto;
+    margin-inline: auto;
     max-width: 100%;
   }
+
+  /* Tamano y posicion de imagenes (data-ancho / data-alineacion). */
+  .editor-palabras .texto-palabras img[data-ancho="25"] {
+    width: 25%;
+  }
+
+  .editor-palabras .texto-palabras img[data-ancho="50"] {
+    width: 50%;
+  }
+
+  .editor-palabras .texto-palabras img[data-ancho="75"] {
+    width: 75%;
+  }
+
+  .editor-palabras .texto-palabras img[data-ancho="100"] {
+    width: 100%;
+  }
+
+  .editor-palabras .texto-palabras img[data-alineacion="izquierda"] {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .editor-palabras .texto-palabras img[data-alineacion="derecha"] {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .editor-palabras .texto-palabras.ProseMirror img {
+    cursor: pointer;
+  }
+
+  .editor-palabras .texto-palabras img.ProseMirror-selectednode {
+    outline: 2px solid var(--lime-text);
+  }
+
+  .editor-palabras .texto-palabras ::selection {
+    background: var(--selection);
+    color: var(--foreground);
+  }
+
+  /* Cursor propio: un marcador de ancho cero en la posicion del cursor.
+     Se separa ~0.15em de la ultima letra. El titileo lo decide la persona
+     (interruptor "Titilar"); no se apaga por prefers-reduced-motion porque
+     un cursor que titila no es movimiento, como el cursor nativo. */
+  .editor-palabras {
+    --color-cursor: var(--cursor-lima);
+    --brillo-cursor: var(--cursor-lima-brillo);
+  }
+
+  .editor-palabras[data-cursor-color="blanco"] {
+    --color-cursor: var(--cursor-clasico);
+    --brillo-cursor: transparent;
+  }
+
+  .editor-palabras .cursor-palabras {
+    display: inline-block;
+    pointer-events: none;
+    position: relative;
+    width: 0;
+  }
+
+  .editor-palabras .texto-palabras:not(.ProseMirror-focused) .cursor-palabras {
+    display: none;
+  }
+
+  .editor-palabras .cursor-palabras::after {
+    animation: titilar-cursor 1.05s steps(1) infinite;
+    content: "";
+    position: absolute;
+  }
+
+  .editor-palabras[data-cursor-forma="barra"] .cursor-palabras::after {
+    background: var(--color-cursor);
+    box-shadow: 0 0 10px var(--brillo-cursor);
+    height: 1.15em;
+    left: 0.22em;
+    top: -0.92em;
+    width: 2px;
+  }
+
+  .editor-palabras[data-cursor-forma="barra-inclinada"] .cursor-palabras::after {
+    color: var(--color-cursor);
+    content: "/";
+    font-family: var(--font-mono);
+    font-size: 1em;
+    font-weight: 500;
+    left: 0.16em;
+    line-height: 1;
+    text-shadow: 0 0 10px var(--brillo-cursor);
+    top: -0.85em;
+  }
+
+  .editor-palabras[data-cursor-forma="bloque"] .cursor-palabras::after {
+    animation-name: respirar-cursor;
+    animation-timing-function: ease-in-out;
+    animation-duration: 1.4s;
+    background: var(--color-cursor);
+    height: 1.1em;
+    left: 0.22em;
+    opacity: 0.8;
+    top: -0.9em;
+    width: 0.55em;
+  }
+
+  /* "No titilar" va despues de las formas y con mas especificidad: vale
+     para las tres (antes el bloque la pisaba). */
+  .editor-palabras[data-cursor-titila="no"][data-cursor-forma] .cursor-palabras::after {
+    animation: none;
+  }
+
+  @keyframes titilar-cursor {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes respirar-cursor {
+    0%,
+    100% {
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 0.12;
+    }
+  }
+
 
   @keyframes float-slow {
     0%,
