@@ -47,7 +47,6 @@ export function MenuSesion({
   className?: string
 }) {
   const { resolvedTheme, setTheme } = useTheme()
-  const formSalirRef = React.useRef<HTMLFormElement | null>(null)
   const esAdmin = sesion.rol === "admin"
   // El tema real solo se conoce en el navegador.
   const montado = React.useSyncExternalStore(
@@ -56,6 +55,13 @@ export function MenuSesion({
     () => false
   )
   const tema = montado ? (resolvedTheme ?? "dark") : "dark"
+
+  // Cerrar sesion sin <form> propio: el menu puede quedar dentro de otro
+  // formulario (la cabecera del editor) y un form dentro de otro no es valido.
+  async function salir() {
+    await fetch("/auth/salir", { method: "POST" }).catch(() => null)
+    window.location.assign("/")
+  }
 
   return (
     <>
@@ -137,22 +143,12 @@ export function MenuSesion({
           </DropdownMenuRadioGroup>
 
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            className="min-h-11 gap-3 px-3"
-            onSelect={() => formSalirRef.current?.requestSubmit()}
-          >
+          <DropdownMenuItem className="min-h-11 gap-3 px-3" onSelect={salir}>
             <LogOut className="size-4" />
             Salir
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <form
-        ref={formSalirRef}
-        action="/auth/salir"
-        method="post"
-        className="hidden"
-      />
     </>
   )
 }
